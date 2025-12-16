@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews - Tokio</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+          integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg=="
+          crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=M+PLUS+Rounded+1c:wght@400;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #b10302;
+            --secondary: #8c9657;
+            --accent: #f4e0b2;
+            --bg: #fefdfa;
+            --white: #ffffff;
+            --text: #4a4a4a;
+            --text-muted: #8c9657;
+            --font-body: 'M PLUS Rounded 1c', sans-serif;
+            --font-heading: 'Gochi Hand', cursive;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-top: 80px;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: url('fondo 4.jpg') center/cover no-repeat;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navegación */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: rgba(254, 253, 250, 0.95);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+        }
+
+        .nav-wrapper {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+        }
+
+        .brand-logo img {
+            height: 90px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: var(--text);
+            font-weight: 700;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: var(--primary);
+        }
+
+        .nav-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 70%;
+            height: 3px;
+            background: var(--primary);
+            transform: translateX(-50%);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 10px;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--text);
+            display: block;
+            margin: 5px 0;
+            transition: 0.3s;
+        }
+
+        .nav-menu.open {
+            max-height: 600px;
+            padding: 1rem 0;
+        }
+
+        /* Título */
+        h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--primary);
+            text-align: center;
+            margin: 2rem 0 0.5rem;
+        }
+
+        /* Nueva sección destacada 2025 */
+        .featured-2025 {
+            background: linear-gradient(135deg, var(--primary), #8c0302);
+            color: white;
+            padding: 2rem;
+            border-radius: 16px;
+            margin: 2rem 0;
+            text-align: center;
+            box-shadow: 0 8px 24px rgba(177, 3, 2, 0.3);
+        }
+
+        .featured-2025 h2 {
+            font-family: var(--font-heading);
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .featured-item {
+            background: rgba(255,255,255,0.15);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .featured-item:hover {
+            transform: scale(1.05);
+        }
+
+        .featured-item img {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .featured-item p {
+            padding: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Ranking */
+        .ranking-card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .ranking-table th {
+            background: var(--primary);
+            color: var(--white);
+            padding: 1rem;
+            text-align: left;
+            font-family: var(--font-body);
+            font-weight: 700;
+        }
+
+        .ranking-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .ranking-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .ranking-table tr:hover td {
+            background: rgba(244, 224, 178, 0.2);
+        }
+
+        .rank-number {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--primary);
+            text-align: center;
+            width: 70px;
+        }
+
+        .flag {
+            font-size: 2rem;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        /* Grid de reviews */
+        #reviewsGrid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 16px 32px rgba(177, 3, 2, 0.25);
+        }
+
+        .card-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.12);
+        }
+
+        .card-title {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 1.5rem 1.5rem;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .rating {
+            font-family: var(--font-heading);
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            font-style: italic;
+            color: var(--text);
+        }
+
+        .card-action {
+            padding: 0 1.5rem 1.5rem;
+            text-align: right;
+        }
+
+        .card-action a {
+            color: var(--primary);
+            font-weight: 700;
+            padding: 8px 16px;
+            border: 2px solid var(--primary);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+
+        .card-action a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background-color: transparent;
+            color: var(--text);
+            padding-top: 3rem;
+            margin-top: 3rem;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .footer-left {
+            flex: 2;
+            min-width: 250px;
+        }
+
+        .footer-brand {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            min-width: 50px;
+            background-color: var(--primary);
+            border-radius: 50%;
+        }
+        .footer-logo::before {
+            content: "TOKIO";
+            font-family: var(--font-body);
+            font-weight: 700;
+            font-size: 0.7rem;
+            color: var(--white);
+            text-align: center;
+            line-height: 1;
+        }
+
+        .footer-brand h3 {
+            font-family: var(--font-body);
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .socials {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .socials a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            background-color: rgba(0,0,0,0.1);
+            color: var(--text);
+            border-radius: 4px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+            font-size: 1rem;
+        }
+
+        .socials a:hover {
+            background-color: var(--primary);
+            color: var(--white);
+        }
+
+        .footer-col {
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-body);
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-col a {
+            color: var(--text);
+            text-decoration: none;
+        }
+        .footer-col a:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid var(--text-muted);
+            color: var(--text-muted);
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+        }
+
+        .lang-btn:hover {
+            background: var(--text-muted);
+            color: var(--white);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            margin-top: 2rem;
+            background: rgba(0,0,0,0.05);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .menu-toggle { display: block; }
+            .nav-menu {
+                position: absolute;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: rgba(254, 253, 250, 0.98);
+                flex-direction: column;
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+                box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            }
+            .nav-menu.open {
+                max-height: 600px;
+                padding: 1rem 0;
+            }
+            .nav-menu a { padding: 1rem; text-align: center; border-bottom: 1px solid var(--accent); }
+            .nav-menu a.active::after { display: none; }
+            h1 { font-size: 2.8rem; }
+        }
+
+        @media (max-width: 768px) {
+            .footer-container {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav role="navigation" aria-label="Navegación principal">
+        <div class="nav-wrapper container">
+            <a href="index.html" class="brand-logo" aria-label="Inicio - Tokio">
+                <img src="IMG_1870-removebg-preview.png" alt="Logo Tokio">
+            </a>
+
+            <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
+                <div class="hamburger">
+                    <span></span><span></span><span></span>
+                </div>
+            </button>
+
+            <ul class="nav-menu" id="main-nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="animes.html">Animes</a></li>
+                <li><a href="movies.html">Películas</a></li>
+                <li><a href="reviews.html" class="active" aria-current="page">Reseñas</a></li>
+                <li><a href="recommendations.html">Recomendaciones</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Anime Reviews</h1>
+
+        <!-- Nueva sección destacada que llama la atención -->
+        <section class="featured-2025">
+            <h2>¡Lo mejor del anime en 2025!</h2>
+            <p style="font-size:1.2rem; margin-bottom:1rem;">Según Crunchyroll Anime Awards y críticos, estos son los destacados del año.</p>
+            <div class="featured-grid">
+                <div class="featured-item">
+                    <img src="https://www.awn.com/sites/default/files/styles/original/public/image/featured/aa25_p4_individualwinner_animeoftheyear-sololeveling_1920x1080-en-1280.jpg?itok=DJjyMte6" alt="Solo Leveling - Anime of the Year 2025">
+                    <p>Solo Leveling</p>
+                </div>
+                <div class="featured-item">
+                    <img src="https://static.beebom.com/wp-content/uploads/2025/01/Tougen-Anki-Poster.jpg?w=1024" alt="Tougen Anki">
+                    <p>Tougen Anki</p>
+                </div>
+                <div class="featured-item">
+                    <img src="https://www.awn.com/sites/default/files/styles/original/public/image/attached/1079480-aa25p4individualwinnerbestanimation-demonslayer1920x1080-en-1280.jpg?itok=C8W_gUKS" alt="Demon Slayer - Mejor Animación">
+                    <p>Demon Slayer</p>
+                </div>
+                <div class="featured-item">
+                    <img src="https://img-cdn.publive.online/fit-in/1200x675/filters:format(webp)/pratidin/media/media_files/2025/12/11/top-anime-2025-2025-12-11-17-00-33.jpg" alt="Top Anime 2025">
+                    <p>Top 2025</p>
+                </div>
+                <div class="featured-item">
+                    <img src="https://hanamidangos.blog/wp-content/uploads/2025/06/Destacada-Temporada-Anime-Verano-2025-Hanami-Dango.jpg" alt="Summer Anime 2025">
+                    <p>Verano 2025</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 style="font-size:2.5rem; text-align:center;">Top Países de América del Sur con más fans de anime (2025)</h2>
+            <div class="ranking-card">
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th style="width:70px;">#</th>
+                            <th>País</th>
+                            <th>Fans estimados</th>
+                            <th>Notas</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="rank-number">1</td>
+                            <td><span class="flag">🇧🇷</span> Brasil</td>
+                            <td>~12.5M</td>
+                            <td>Eventos masivos como Anime Friends</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">2</td>
+                            <td><span class="flag">🇦🇷</span> Argentina</td>
+                            <td>~7.8M</td>
+                            <td>Gran consumo en Crunchyroll</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">3</td>
+                            <td><span class="flag">🇲🇽</span> México </td>
+                            <td>~6.9M</td>
+                            <td>CCXP México y convenciones</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">4</td>
+                            <td><span class="flag">🇨🇱</span> Chile</td>
+                            <td>~4.2M</td>
+                            <td>Fuerte escena de cosplay</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">5</td>
+                            <td><span class="flag">🇵🇪</span> Perú</td>
+                            <td>~3.8M</td>
+                            <td>Comunidades muy activas</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">6</td>
+                            <td><span class="flag">🇨🇴</span> Colombia</td>
+                            <td>~3.5M</td>
+                            <td>SOFA y eventos locales</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">7</td>
+                            <td><span class="flag">🇺🇾</span> Uruguay</td>
+                            <td>~1.1M</td>
+                            <td>Alta penetración por habitante</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">8</td>
+                            <td><span class="flag">🇪🇨</span> Ecuador</td>
+                            <td>~900K</td>
+                            <td>Crecimiento rápido</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">9</td>
+                            <td><span class="flag">🇵🇾</span> Paraguay</td>
+                            <td>~650K</td>
+                            <td>Comunidades emergentes</td>
+                        </tr>
+                        <tr>
+                            <td class="rank-number">10</td>
+                            <td><span class="flag">🇧🇴</span> Bolivia</td>
+                            <td>~550K</td>
+                            <td>Escena underground fuerte</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="muted" style="margin-top:1rem;">
+                    México incluido por su influencia cultural en la región.<br>
+                    Datos estimados basados en consumo de plataformas y eventos 2024-2025.
+                </p>
+            </div>
+        </section>
+
+        <div id="reviewsGrid">
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://fotografias-neox.atresmedia.com/clipping/cmsimages01/2022/04/29/818748E7-9226-44E1-AAA8-71F64FF25EBC/guia-relleno-bleach-capitulos-mas-importantes-centrarse-solo-historia_69.jpg?crop=558,314,x22,y0&width=1280&height=720&optimize=low&format=jpg" alt="Bleach">
+                    <div class="card-title">Bleach</div>
+                </div>
+                <div class="card-content">
+                    <div class="rating">9.3/10</div>
+                    <p class="review-text">Un viaje épico entre el mundo espiritual.</p>
+                </div>
+                <div class="card-action">
+                    <a href="#">Leer reseña completa</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://imgsrv.crunchyroll.com/cdn-cgi/image/fit=cover,format=auto,quality=85,width=1920/keyart/GY3VKX1MR-backdrop_wide" alt="Hunter x Hunter">
+                    <div class="card-title">Hunter x Hunter</div>
+                </div>
+                <div class="card-content">
+                    <div class="rating">9.4/10</div>
+                    <p class="review-text">Aventura, estrategia y desarrollo de personajes extraordinario.</p>
+                </div>
+                <div class="card-action">
+                    <a href="#">Leer reseña completa</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-image">
+                    <img src="https://occ-0-8407-2219.1.nflxso.net/dnm/api/v6/6AYY37jfdO6hpXcMjf9Yu5cnmO0/AAAABdVyosBNChijdfQnnn-XROCxy0jFtfCtxl5_2CCTKbvC_wk4k2Cl3g0ufJ0yRmG40QALM76Gqc4150k1WaxAi3iQZSkwXNXw3_52.jpg?r=3bd" alt="Death Note">
+                    <div class="card-title">Death Note</div>
+                </div>
+                <div class="card-content">
+                    <div class="rating">9.4/10</div>
+                    <p class="review-text">Un thriller psicológico adictivo lleno de tensión.</p>
+                </div>
+                <div class="card-action">
+                    <a href="#">Leer reseña completa</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-left">
+                <div class="footer-brand">
+                    <div class="footer-logo"></div>
+                    <div>
+                        <h3>TOKIO</h3>
+                        <p class="muted">Te damos la bienvenida a TOKIO, tu destino para descubrir y disfrutar el mejor anime clásico y moderno.</p>
+                        <div class="socials">
+                            <a href="https://www.youtube.com" aria-label="YouTube" target="_blank" rel="noopener"><i class="fab fa-youtube"></i></a>
+                            <a href="https://www.facebook.com" aria-label="Facebook" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com" aria-label="Instagram" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a>
+                            <a href="https://x.com" aria-label="X" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a> 
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explorador</h4>
+                <ul>
+                    <li><a href="#">Explorar lo más popular</a></li>
+                    <li><a href="#">Explorar los Simulcasts</a></li>
+                    <li><a href="#">Calendario de lanzamientos</a></li>
+                    <li><a href="#">Noticias</a></li>
+                    <li><a href="#">Juegos</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Recursos</h4>
+                <ul>
+                    <li><a href="#">Acerca</a></li>
+                    <li><a href="#">Hazte con nuestras aplicaciones</a></li>
+                    <li><a href="#">Empleo</a></li>
+                    <li><a href="#">Centro de ayuda</a></li>
+                    <li><a href="#">Contacto de prensa</a></li>
+                </ul>
+                <div style="margin-top:12px;"><button class="lang-btn">Español ▾</button></div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2025 TOKIO — Todos los derechos reservados</div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const menuToggle = document.querySelector('.menu-toggle');
+            const navMenu = document.querySelector('.nav-menu');
+
+            menuToggle.addEventListener('click', () => {
+                const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                menuToggle.setAttribute('aria-expanded', !isExpanded);
+                navMenu.classList.toggle('open');
+            });
+
+            // Cerrar menú al hacer clic en un enlace (móvil)
+            document.querySelectorAll('.nav-menu a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 992) {
+                        menuToggle.setAttribute('aria-expanded', 'false');
+                        navMenu.classList.remove('open');
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
